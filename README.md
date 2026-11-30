@@ -6,7 +6,7 @@ Tampilan mengikuti arah Obsidian Control Deck yang dipulihkan sesuai keputusan p
 
 - Portal utama: [https://zzdree.my.id/zzluxora/](https://zzdree.my.id/zzluxora/)
 - Origin GitHub Pages: [https://zzdevxx.github.io/zzluxora-download/](https://zzdevxx.github.io/zzluxora-download/)
-- Hub portofolio: [https://zzdree.my.id/](https://zzdree.my.id/)
+- Hub portofolio: [https://zzdree.my.id/home](https://zzdree.my.id/home)
 
 ## Ekosistem Terhubung
 

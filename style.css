@@ -1073,6 +1073,7 @@ code {
 }
 
 .dmx-bar {
+  display: block;
   width: 100%;
   height: 4px;
   background-color: var(--bg-trough);
@@ -1081,6 +1082,7 @@ code {
 }
 
 .dmx-bar-fill {
+  display: block;
   height: 100%;
   background-color: var(--cyan);
 }

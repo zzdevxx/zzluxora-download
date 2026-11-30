@@ -68,12 +68,6 @@
     outCoord: document.getElementById('out-va-coord'),
     outChSum: document.getElementById('out-channel-summary'),
     cursor: document.getElementById('va-cursor'),
-    heroCursor: document.getElementById('hero-va-cursor'),
-    heroVa: document.getElementById('hero-va'),
-    heroSwatch: document.getElementById('hero-swatch'),
-    heroHsv: document.getElementById('hero-hsv'),
-    heroRgbw: document.getElementById('hero-rgbw'),
-    heroMode: document.getElementById('hero-mode'),
     parRig: document.getElementById('par-rig'),
     dmxGrid: document.getElementById('dmx-channels'),
     playBtn: document.getElementById('sim-play-btn'),
@@ -194,18 +188,11 @@
     if (el.outCoord) el.outCoord.textContent = `(${formatSigned(state.valence)}, ${formatSigned(state.arousal)})`;
     if (el.outChSum) el.outChSum.textContent = `${fixture.channels.length} KANAL / ${fixture.name}`;
 
-    [el.cursor, el.heroCursor].forEach((cursor) => {
-      if (!cursor) return;
-      cursor.style.left = `${50 + state.valence * 44}%`;
-      cursor.style.top = `${50 - state.arousal * 44}%`;
-      cursor.style.backgroundColor = visualColor;
-    });
-
-    if (el.heroVa) el.heroVa.textContent = `V ${formatSigned(state.valence)} / A ${formatSigned(state.arousal)}`;
-    if (el.heroHsv) el.heroHsv.textContent = `${visualRgbw.hueDeg} deg / ${visualRgbw.satPct}% / ${visualRgbw.valPct}%`;
-    if (el.heroRgbw) el.heroRgbw.textContent = `R:${rgbw.rp} G:${rgbw.gp} B:${rgbw.bp} W:${rgbw.w}`;
-    if (el.heroSwatch) el.heroSwatch.style.backgroundColor = visualColor;
-    if (el.heroMode) el.heroMode.textContent = state.blackout ? 'BLACKOUT SIMULASI' : state.play ? 'SIMULASI AKTIF' : 'SIMULASI DIJEDA';
+    if (el.cursor) {
+      el.cursor.style.left = `${50 + state.valence * 44}%`;
+      el.cursor.style.top = `${50 - state.arousal * 44}%`;
+      el.cursor.style.backgroundColor = visualColor;
+    }
 
     if (el.artnetBadge) {
       el.artnetBadge.classList.remove('is-gated', 'is-blackout');

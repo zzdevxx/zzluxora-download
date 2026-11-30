@@ -18,26 +18,6 @@
         size: 80544241,
         sha256: '03fdef2953395d1713a3b0c45b6d186b91342693981565dce67ad474611f3508'
       }
-    },
-    banklycs: {
-      slug: 'banklycs',
-      name: 'Banklycs',
-      repo: 'zzdevxx/banklycs',
-      apiUrl: 'https://api.github.com/repos/zzdevxx/banklycs/releases/latest',
-      fallback: {
-        tag: 'v2.7',
-        version: '2.7.0',
-        asset: 'Banklycs-Setup-2.7.0.exe',
-        size: 39884985,
-        sha256: '95190137a3b50a3347c0c986d3eb148f608924ea4f78c703f280a81df4ed5159'
-      },
-      dbFallback: {
-        tag: 'v2.6',
-        version: '2026-11-12T14:55:47Z',
-        asset: 'database_2026-11-12_14-55-47.db',
-        size: 111144960,
-        sha256: '7ccf6a94b62316b3a76c56a8c0b796de7ec9c1cd4ebc96c86e47a67d2423e287'
-      }
     }
   };
 
