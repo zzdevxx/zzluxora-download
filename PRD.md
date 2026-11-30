@@ -4,7 +4,7 @@
 **Version**: 10.1.0
 **Status**: Approved
 **Created**: 2026-11-26
-**Last Updated**: 2026-11-26
+**Last Updated**: 2026-11-30
 **Canonical URL**: `https://zzdree.my.id/zzluxora/` (origin GitHub Pages: `https://zzdevxx.github.io/zzluxora-download/`)
 
 ---
@@ -25,7 +25,7 @@
 | Goal | Metric | Target |
 |---|---|---|
 | Distribusi Installer Windows 11 | Unduhan langsung dari GitHub Releases (`zzdevxx/zzluxora`) + `release_manifest.json` | 1 klik dari Hero & Download Hub, fallback metadata selalu tampil saat offline/rate-limit |
-| Simulasi Akurat di Browser | Formula JS identik dengan `core/emotion_model.py` dan `core/color_engine.py` | 5 preset/kontrol manual + 5 profil `zz-fixture` real channel layout |
+| Simulasi Akurat di Browser | Formula JS identik dengan `core/emotion_model.py` dan `core/color_engine.py` | 4 preset segmen + kontrol manual + 5 profil `zz-fixture` real channel layout |
 | Keterhubungan 4 Repo + Hub | Tautan terverifikasi HTTP 200 | Link langsung ke `zzluxora`, `esp32-artnet-dmx`, `zz-fixture`, `zzluxora-thesis`, dan `zzdree.my.id` |
 | Kepatuhan Antislop & A11Y | Kontras WCAG 2.2 AA, 0 horizontal overflow, 0 em dash | 0 error di 1440/1024/768/390/320 px |
 
@@ -33,7 +33,7 @@
 ### MVP Features (v10.1)
 - **Live Release Metadata Sync**: Membaca GitHub API `/releases/latest` secara non-blocking dengan fallback statis terverifikasi (`v10.1`, `10.1.0`, ukuran aktual installer).
 - **Interactive Stage Console Simulator (The Obsidian Control Deck)**:
-  - Input kontrol Russell 2D Plane (`Valence` [-1..1], `Arousal` [-1..1], `RMS Energy` [0..1], `Master Dimmer` [0..1], serta quick-preset segmen Praise / Worship / Neutral / Strobe / Blackout).
+  - Input kontrol Russell 2D Plane (`Valence` [-1..1], `Arousal` [-1..1], `RMS Energy` [0..1], `Master Dimmer` [0..1], quick-preset segmen `Praise` / `Worship` / `Bridge Build` / `Warm Altar`, serta kontrol `PLAY` dan `BLACKOUT`).
   - Visualisasi langsung 4-unit PAR LED stage rig (`zzdree 36X` 3CH RGB, `Alien AL36` 8CH RGB, `Kumastb STL47` 8CH RGBW, `Illumsolid YSP01` 8CH RGBW, `Wisdom 54X3` 8CH RGB) lengkap dengan tabel kanal DMX512 byte-per-byte (`tabular-nums`).
 - **Responsive Obsidian Control Deck**: Arah visual awal dipulihkan dengan sans biasa dan palet fungsional. Menu mobile berlabel `Menu` memakai `aria-expanded`, menutup saat Escape, tautan dipilih, klik di luar header, atau viewport kembali ke desktop. Target interaktif minimal 44 px dan checksum panjang dibungkus.
 - **Ekosistem 4 Repo Terhubung**: Peta peran konsol, firmware node, profil fixture, dan riset, profil `.qxf` bawaan, serta tautan cepat ke 4 repo. Portal tidak menampilkan angka hasil pengukuran atau jumlah test yang tidak diverifikasi di halaman ini.
@@ -41,18 +41,29 @@
 - **Legal & Privacy Trio**: Portal murni statis tanpa akun/cookie pelacak/pengumpulan data; footer & halaman hukum terhubung langsung ke `/privacy`, `/terms`, dan `/data-deletion` di hub `zzdree.my.id` (mematuhi UU PDP No. 27/2022 & GDPR Art. 17).
 
 ## 5. Data & Manifest Contract (JSON, Zero Database)
-Portal tidak menggunakan database backend. Sinkronisasi rilis mengikuti skema `release_manifest.json` di `zzdevxx/zzluxora`:
+Portal tidak menggunakan database backend. Sinkronisasi rilis mengikuti skema `release_manifest.json` di portal dan `zzdevxx/zzluxora`:
 
 ```json
 {
   "app": "ZZLUXORA",
-  "version": "10.1.0",
   "tag": "v10.1",
+  "version": "10.1.0",
+  "increment_step": "+0.1",
+  "released_at": "2026-11-25T23:01:01Z",
   "installer_name": "ZZLUXORA-Setup-10.1.0.exe",
-  "installer_size": 80544241,
+  "installer_size_bytes": 80544241,
+  "installer_size_mb": 76.8,
   "installer_sha256": "03fdef2953395d1713a3b0c45b6d186b91342693981565dce67ad474611f3508",
   "download_url": "https://github.com/zzdevxx/zzluxora/releases/download/v10.1/ZZLUXORA-Setup-10.1.0.exe",
-  "released_at": "2026-11-25T23:01:01Z"
+  "release_url": "https://github.com/zzdevxx/zzluxora/releases/tag/v10.1",
+  "portal_url": "https://zzdree.my.id/zzluxora/",
+  "ecosystem": {
+    "console": "https://github.com/zzdevxx/zzluxora",
+    "firmware": "https://gitlab.com/zzdevxx/esp32-artnet-dmx",
+    "fixtures": "https://github.com/zzdevxx/zz-fixture",
+    "thesis": "https://gitlab.com/zzdevxx/zzluxora-thesis",
+    "portal": "https://zzdree.my.id/zzluxora/"
+  }
 }
 ```
 

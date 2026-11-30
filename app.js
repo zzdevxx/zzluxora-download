@@ -47,7 +47,7 @@
     fixtureKey: 'Kumastb-STL47',
     valence: 0.65,
     arousal: 0.72,
-    rms: 0.82,
+    rms: 0.85,
     master: 1,
     toastTimer: null
   };
