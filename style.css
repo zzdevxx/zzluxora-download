@@ -1,11 +1,11 @@
 :root {
-  --bg-obsidian: #101319;
-  --bg-trough: #14161a;
-  --bg-root: #1e2024;
-  --bg-surface: #242830;
-  --bg-elevated: #2d323c;
-  --border-subtle: #333844;
-  --border-strong: #4a5264;
+  --bg-obsidian: #070e0b;
+  --bg-trough: #0c1712;
+  --bg-root: #11211a;
+  --bg-surface: #162921;
+  --bg-elevated: #1d352b;
+  --border-subtle: #244235;
+  --border-strong: #376450;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #9aa8bb;
@@ -25,30 +25,31 @@
   --red: #dc2626;
   --red-bg: #3b1818;
   --red-text: #fca5a5;
-  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
   --radius-sm: 4px;
   --radius-md: 6px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.light {
-  --bg-obsidian: #f4f6fa;
-  --bg-trough: #e8ecf4;
-  --bg-root: #eef2f8;
+  --bg-obsidian: #f2f8f5;
+  --bg-trough: #e4efe9;
+  --bg-root: #eaf3ee;
   --bg-surface: #ffffff;
-  --bg-elevated: #e2e8f0;
-  --border-subtle: #cbd5e1;
-  --border-strong: #94a3b8;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --bg-elevated: #d8e7df;
+  --border-subtle: #c2d8cc;
+  --border-strong: #87a897;
+  --text-primary: #0b1912;
+  --text-secondary: #243b30;
+  --text-muted: #405b4d;
   --green-bg: #dcfce7;
   --green-text: #166534;
   --amber-bg: #fef3c7;
   --amber-text: #92400e;
   --cyan-bg: #ecfeff;
-  --cyan-text: #0e7490;
+  --cyan-text: #0b5b72;
   --red-bg: #fee2e2;
   --red-text: #991b1b;
 }
@@ -64,6 +65,10 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
   scroll-behavior: smooth;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: var(--font-display);
 }
 
 body {
@@ -147,7 +152,9 @@ code {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg-trough);
+  background-color: rgba(12, 23, 18, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -192,6 +199,7 @@ code {
 }
 
 .brand-title {
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -278,7 +286,7 @@ code {
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 80ms ease-out;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms var(--ease-out);
 }
 
 .theme-toggle:hover {
@@ -288,7 +296,7 @@ code {
 
 .theme-toggle:active {
   background-color: var(--bg-elevated);
-  transform: translateY(1px);
+  transform: scale(0.985);
 }
 
 .theme-toggle:disabled {
@@ -315,7 +323,7 @@ code {
   cursor: pointer;
   white-space: normal;
   overflow-wrap: anywhere;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 80ms ease-out;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .btn:hover {
@@ -323,7 +331,7 @@ code {
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.985);
 }
 
 .btn:disabled {
@@ -351,6 +359,7 @@ code {
 .btn-primary,
 .btn-success {
   background-color: var(--green-strong);
+  background-image: linear-gradient(135deg, #166534 0%, #15803d 100%);
   border-color: var(--green-hover);
   color: var(--text-primary);
 }
@@ -358,12 +367,15 @@ code {
 .btn-primary:hover,
 .btn-success:hover {
   background-color: var(--green-hover);
+  background-image: linear-gradient(135deg, #14532d 0%, #166534 100%);
   border-color: var(--green-bright);
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.28);
 }
 
 .btn-primary:active,
 .btn-success:active {
   background-color: var(--green-deep);
+  background-image: none;
   border-color: var(--green-hover);
 }
 
@@ -374,12 +386,12 @@ code {
 }
 
 .btn-secondary:hover {
-  background-color: #383f4d;
+  background-color: #254336;
   border-color: var(--cyan);
 }
 
 .btn-secondary:active {
-  background-color: #1f2937;
+  background-color: #172b22;
 }
 
 .btn-ghost {
@@ -430,7 +442,7 @@ code {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 80ms ease-out;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms var(--ease-out);
 }
 
 .nav-toggle:hover {
@@ -440,7 +452,7 @@ code {
 
 .nav-toggle:active {
   background-color: var(--bg-elevated);
-  transform: translateY(1px);
+  transform: scale(0.985);
 }
 
 .nav-toggle-bars {
@@ -482,7 +494,11 @@ code {
 }
 
 .hero-section {
+  position: relative;
   padding: 64px 0;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 18% 12%, rgba(34, 197, 94, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 48% at 86% 24%, rgba(6, 182, 212, 0.08) 0%, transparent 62%);
 }
 
 .hero-grid {
@@ -518,7 +534,7 @@ code {
 }
 
 .hero-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 3.5vw, 3.5rem);
   font-weight: 800;
   line-height: 1.12;
@@ -549,10 +565,15 @@ code {
 }
 
 .telemetry-panel {
-  background-color: var(--bg-root);
-  border: 1px solid var(--border-strong);
+  background-color: rgba(17, 33, 26, 0.72);
+  background-image: linear-gradient(160deg, rgba(34, 197, 94, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+  border: 1px solid rgba(55, 100, 80, 0.85);
   border-radius: var(--radius-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 36px rgba(3, 10, 7, 0.42);
   overflow: hidden;
+  transition: transform 220ms var(--ease-out), border-color 180ms ease-out, box-shadow 220ms var(--ease-out);
 }
 
 .panel-head,
@@ -564,7 +585,7 @@ code {
   gap: 8px 12px;
   min-height: 44px;
   padding: 10px 16px;
-  background-color: var(--bg-surface);
+  background-color: rgba(22, 41, 33, 0.78);
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -600,7 +621,7 @@ code {
 }
 
 .metric-cell {
-  background-color: var(--bg-root);
+  background-color: rgba(17, 33, 26, 0.78);
   padding: 18px 16px;
   display: flex;
   flex-direction: column;
@@ -666,6 +687,7 @@ code {
 
 .deck-card {
   background-color: var(--bg-root);
+  background-image: linear-gradient(165deg, rgba(34, 197, 94, 0.04) 0%, transparent 55%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 22px;
@@ -673,11 +695,16 @@ code {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+  transition: transform 220ms var(--ease-out), border-color 180ms ease-out, box-shadow 220ms var(--ease-out);
 }
 
 .card-featured {
-  border-color: var(--green);
-  background-color: #161d19;
+  border-color: rgba(34, 197, 94, 0.58);
+  background-color: rgba(17, 36, 26, 0.78);
+  background-image: linear-gradient(155deg, rgba(22, 163, 74, 0.16) 0%, rgba(6, 182, 212, 0.06) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2), 0 12px 32px rgba(4, 12, 8, 0.45);
 }
 
 .card-top {
@@ -781,6 +808,7 @@ code {
   background-color: var(--bg-root);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
+  box-shadow: 0 16px 38px rgba(3, 10, 7, 0.35);
   overflow: hidden;
 }
 
@@ -853,7 +881,7 @@ code {
   font-weight: 600;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 80ms ease-out;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms var(--ease-out);
 }
 
 .preset-btn:hover {
@@ -863,7 +891,7 @@ code {
 
 .preset-btn:active {
   background-color: var(--bg-elevated);
-  transform: translateY(1px);
+  transform: scale(0.985);
 }
 
 .preset-btn.active {
@@ -1196,7 +1224,7 @@ code {
 
 .release-status {
   padding: 10px 12px;
-  background-color: #0e1512;
+  background-color: #0b1b13;
   border: 1px solid var(--green-strong);
   color: var(--text-secondary);
   font-size: 13px;
@@ -1281,7 +1309,7 @@ code {
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out, transform 80ms ease-out;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, transform 120ms var(--ease-out);
 }
 
 .btn-copy:hover {
@@ -1289,8 +1317,8 @@ code {
 }
 
 .btn-copy:active {
-  background-color: #1f2937;
-  transform: translateY(1px);
+  background-color: #172b22;
+  transform: scale(0.985);
 }
 
 .step-num {
@@ -1465,6 +1493,41 @@ html.light :focus-visible {
   outline-color: var(--cyan-text);
 }
 
+html.light .site-header {
+  background-color: rgba(242, 248, 245, 0.84);
+}
+
+html.light .hero-section {
+  background-image:
+    radial-gradient(ellipse 68% 58% at 18% 12%, rgba(22, 163, 74, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 48% at 86% 24%, rgba(6, 182, 212, 0.08) 0%, transparent 62%);
+}
+
+html.light .telemetry-panel {
+  background-color: rgba(255, 255, 255, 0.84);
+  background-image: linear-gradient(160deg, rgba(22, 163, 74, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(11, 25, 18, 0.08);
+}
+
+html.light .panel-head,
+html.light .panel-foot {
+  background-color: rgba(234, 243, 238, 0.88);
+}
+
+html.light .metric-cell {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+html.light .deck-card {
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(165deg, rgba(22, 163, 74, 0.03) 0%, transparent 55%);
+}
+
+html.light .console-shell {
+  box-shadow: 0 12px 28px rgba(11, 25, 18, 0.08);
+}
+
 html.light .brand-mark {
   color: #f8fafc;
 }
@@ -1479,13 +1542,13 @@ html.light .btn-danger:active {
 }
 
 html.light .btn-secondary:hover {
-  background-color: #cbd5e1;
+  background-color: #c2d8cc;
   border-color: var(--cyan-text);
 }
 
 html.light .btn-secondary:active,
 html.light .btn-copy:active {
-  background-color: #cbd5e1;
+  background-color: #b4cec0;
 }
 
 html.light .theme-toggle:hover,
@@ -1497,8 +1560,10 @@ html.light .console-select:hover {
 }
 
 html.light .card-featured {
-  background-color: #f0fdf4;
+  background-color: rgba(236, 253, 245, 0.86);
+  background-image: linear-gradient(155deg, rgba(22, 163, 74, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
   border-color: var(--green-strong);
+  box-shadow: 0 10px 26px rgba(11, 25, 18, 0.08);
 }
 
 html.light .release-status {
@@ -1763,9 +1828,66 @@ html.light .par-rig .par-lens {
   }
 }
 
+html.js .reveal-item:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.js .reveal-item {
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out),
+    border-color 180ms ease-out,
+    box-shadow 220ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms;
+}
+
+html.js .reveal-item.is-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 197, 94, 0.45);
+    box-shadow: 0 10px 26px rgba(3, 10, 7, 0.34);
+  }
+
+  .deck-card.card-featured:hover {
+    border-color: var(--green-bright);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.28), 0 16px 36px rgba(4, 14, 9, 0.5);
+  }
+
+  .telemetry-panel:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 197, 94, 0.48);
+  }
+
+  html.light .deck-card:hover {
+    border-color: var(--green-strong);
+    box-shadow: 0 10px 24px rgba(11, 25, 18, 0.08);
+  }
+
+  html.light .telemetry-panel:hover {
+    border-color: var(--green-strong);
+  }
+
+  .btn:hover:not(:active),
+  .theme-toggle:hover:not(:active),
+  .preset-btn:hover:not(:active),
+  .btn-copy:hover:not(:active) {
+    transform: translateY(-1px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html.js .reveal-item:not(.is-visible) {
+    opacity: 1;
+    transform: none;
   }
 
   *, *::before, *::after {

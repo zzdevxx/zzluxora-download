@@ -523,9 +523,58 @@
     }).load();
   }
 
+  function setupReveals() {
+    const targets = document.querySelectorAll('.deck-card, .telemetry-panel, .console-shell, .faq-item');
+    if (!targets.length) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((node) => node.classList.add('is-visible'));
+      return;
+    }
+
+    const parentCounts = new WeakMap();
+    targets.forEach((node) => {
+      const parent = node.parentElement || document.body;
+      const index = parentCounts.get(parent) || 0;
+      parentCounts.set(parent, index + 1);
+      const delay = Math.min(index, 5) * 65;
+      node.style.setProperty('--reveal-delay', `${delay}ms`);
+      node.classList.add('reveal-item');
+      node.addEventListener('transitionend', (event) => {
+        if (event.propertyName === 'opacity') {
+          node.style.removeProperty('--reveal-delay');
+        }
+      }, { once: true });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.04,
+      rootMargin: '0px 0px -12px 0px'
+    });
+
+    targets.forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom <= 0) {
+        node.classList.add('is-visible');
+      } else if (rect.top < window.innerHeight * 0.95) {
+        requestAnimationFrame(() => node.classList.add('is-visible'));
+      } else {
+        observer.observe(node);
+      }
+    });
+  }
+
   function init() {
     setupTheme();
     setupNav();
+    setupReveals();
     setupEvents();
     render();
     initRelease();

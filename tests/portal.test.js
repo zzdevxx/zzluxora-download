@@ -59,7 +59,8 @@ test('simulator copy states browser simulation and copy has a manual fallback', 
 });
 
 test('restored Obsidian deck uses sans headings, reduced motion, and visible focus', () => {
-  assert.match(css, /--font-sans:\s*"Segoe UI"/);
+  assert.match(css, /--font-sans:\s*"Plus Jakarta Sans"/);
+  assert.match(css, /--font-display:\s*"Outfit"/);
   assert.doesNotMatch(css, /Barlow Condensed/i);
   assert.match(css, /focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
@@ -126,11 +127,12 @@ test('unified 3-zone header, dual theme system, and addon downloads are present 
   assert.match(html, /class="header-right"/);
   assert.match(html, /class="header-controls"/);
   assert.match(html, /class="nav-drawer-actions"/);
-  assert.match(html, /href="https:\/\/zzdree\.my\.id\/home"[^>]*>Hub \/home</);
+  assert.match(html, /href="https:\/\/zzdree\.my\.id\/home"[^>]*>Home</);
   assert.match(html, /id="theme-toggle"/);
   assert.match(html, /id="theme-icon"/);
   assert.ok(html.includes("localStorage.getItem('zzdree-theme')"));
   assert.ok(app.includes('function setupTheme()'));
+  assert.ok(app.includes('function setupReveals()'));
   assert.ok(app.includes("'zzdree-theme'"));
   assert.match(css, /html\.light\s*\{/);
 
@@ -144,14 +146,14 @@ test('unified 3-zone header, dual theme system, and addon downloads are present 
   }
 
   const lightPairs = [
-    ['light text primary on obsidian', '#0f172a', '#f4f6fa'],
-    ['light text secondary on root', '#334155', '#eef2f8'],
-    ['light text muted on surface', '#475569', '#ffffff'],
+    ['light text primary on obsidian', '#0b1912', '#f2f8f5'],
+    ['light text secondary on root', '#243b30', '#eaf3ee'],
+    ['light text muted on surface', '#405b4d', '#ffffff'],
     ['light green badge', '#166534', '#dcfce7'],
     ['light amber badge', '#92400e', '#fef3c7'],
     ['light cyan badge', '#0e7490', '#ecfeff'],
     ['light red badge', '#991b1b', '#fee2e2'],
-    ['light focus cyan on obsidian', '#0e7490', '#f4f6fa']
+    ['light focus cyan on obsidian', '#0e7490', '#f2f8f5']
   ];
   for (const [label, foreground, background] of lightPairs) {
     assert.ok(contrastRatio(foreground, background) >= 4.5, `${label} must pass 4.5:1`);
