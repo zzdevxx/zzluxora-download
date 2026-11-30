@@ -305,6 +305,43 @@
     return false;
   }
 
+  function saveThemePreference(theme) {
+    try {
+      window.localStorage.setItem('zzdree-theme', theme);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function setupTheme() {
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+
+    const applyTheme = (theme) => {
+      const isLight = theme === 'light';
+      root.classList.toggle('light', isLight);
+      root.classList.toggle('dark', !isLight);
+      if (icon) {
+        icon.textContent = isLight ? '☾' : '☀';
+      }
+      if (toggle) {
+        toggle.setAttribute('aria-label', isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang');
+        toggle.setAttribute('aria-pressed', String(isLight));
+      }
+    };
+
+    applyTheme(root.classList.contains('light') ? 'light' : 'dark');
+
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(nextTheme);
+      saveThemePreference(nextTheme);
+    });
+  }
+
   function setupNav() {
     const header = document.querySelector('.site-header');
     const toggle = document.getElementById('nav-toggle');
@@ -438,6 +475,7 @@
     const sha = document.getElementById('dl-sha256');
     const releaseLink = document.getElementById('dl-installer-btn');
     const directLink = document.getElementById('dl-installer-direct');
+    const githubAssetLink = document.getElementById('dl-installer-github');
     const guide = document.getElementById('guide-exe-name');
 
     if (badge) badge.textContent = `Rilis publik: ${release.tag} | Art-Net 4 DMX512`;
@@ -449,6 +487,7 @@
     if (sha) sha.textContent = release.sha256;
     if (releaseLink) releaseLink.href = release.githubRelease;
     if (directLink) directLink.href = release.direct;
+    if (githubAssetLink && release.githubAsset) githubAssetLink.href = release.githubAsset;
     if (guide) guide.textContent = release.asset;
   }
 
@@ -485,6 +524,7 @@
   }
 
   function init() {
+    setupTheme();
     setupNav();
     setupEvents();
     render();

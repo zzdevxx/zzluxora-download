@@ -120,3 +120,40 @@ test('action surfaces pass AA contrast and overflow is not globally hidden', () 
     assert.ok(contrastRatio(foreground, background) >= 4.5, `${label} must pass 4.5:1`);
   }
 });
+
+test('unified 3-zone header, dual theme system, and addon downloads are present and accessible', () => {
+  assert.match(css, /\.header-inner\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)\s+auto\s+minmax\(0,\s*1fr\)/);
+  assert.match(html, /class="header-right"/);
+  assert.match(html, /class="header-controls"/);
+  assert.match(html, /class="nav-drawer-actions"/);
+  assert.match(html, /href="https:\/\/zzdree\.my\.id\/home"[^>]*>Hub \/home</);
+  assert.match(html, /id="theme-toggle"/);
+  assert.match(html, /id="theme-icon"/);
+  assert.ok(html.includes("localStorage.getItem('zzdree-theme')"));
+  assert.ok(app.includes('function setupTheme()'));
+  assert.ok(app.includes("'zzdree-theme'"));
+  assert.match(css, /html\.light\s*\{/);
+
+  for (const url of [
+    'https://github.com/zzdevxx/esp32-artnet-dmx/raw/main/firmware/artnet_dmx_final.ino',
+    'https://github.com/zzdevxx/esp32-artnet-dmx/archive/refs/heads/main.zip',
+    'https://github.com/zzdevxx/zz-fixture/archive/refs/heads/main.zip',
+    'https://github.com/zzdevxx/zzluxora/archive/refs/heads/main.zip'
+  ]) {
+    assert.ok(html.includes(url), `must include addon download url: ${url}`);
+  }
+
+  const lightPairs = [
+    ['light text primary on obsidian', '#0f172a', '#f4f6fa'],
+    ['light text secondary on root', '#334155', '#eef2f8'],
+    ['light text muted on surface', '#475569', '#ffffff'],
+    ['light green badge', '#166534', '#dcfce7'],
+    ['light amber badge', '#92400e', '#fef3c7'],
+    ['light cyan badge', '#0e7490', '#ecfeff'],
+    ['light red badge', '#991b1b', '#fee2e2'],
+    ['light focus cyan on obsidian', '#0e7490', '#f4f6fa']
+  ];
+  for (const [label, foreground, background] of lightPairs) {
+    assert.ok(contrastRatio(foreground, background) >= 4.5, `${label} must pass 4.5:1`);
+  }
+});
