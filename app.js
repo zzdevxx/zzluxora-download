@@ -138,11 +138,11 @@
   }
 
   function quadrantLabel(v, a) {
-    if (Math.abs(v) < 0.08 && Math.abs(a) < 0.08) return 'Titik netral';
-    if (v >= 0 && a >= 0) return 'Q1 (Praise / Sukacita)';
-    if (v < 0 && a >= 0) return 'Q2 (Dinamis / Tegang)';
-    if (v < 0 && a < 0) return 'Q3 (Worship mendalam)';
-    return 'Q4 (Tenang / Reflektif)';
+    if (Math.abs(v) < 0.08 && Math.abs(a) < 0.08) return 'Neutral center';
+    if (v >= 0 && a >= 0) return 'Q1 (Praise / Joy)';
+    if (v < 0 && a >= 0) return 'Q2 (Dynamic / Tense)';
+    if (v < 0 && a < 0) return 'Q3 (Deep Worship)';
+    return 'Q4 (Calm / Reflective)';
   }
 
   function formatSigned(value) {
@@ -150,7 +150,7 @@
   }
 
   function formatBytes(value) {
-    return `${new Intl.NumberFormat('id-ID').format(value)} byte`;
+    return `${new Intl.NumberFormat('en-US').format(value)} bytes`;
   }
 
   function buildDmxBytes(fixture, rgbw) {
@@ -186,7 +186,7 @@
     if (el.outHsv) el.outHsv.textContent = `${visualRgbw.hueDeg} deg / ${visualRgbw.satPct}% / ${visualRgbw.valPct}%`;
     if (el.outRgbw) el.outRgbw.textContent = `R:${rgbw.rp} G:${rgbw.gp} B:${rgbw.bp} W:${rgbw.w}`;
     if (el.outCoord) el.outCoord.textContent = `(${formatSigned(state.valence)}, ${formatSigned(state.arousal)})`;
-    if (el.outChSum) el.outChSum.textContent = `${fixture.channels.length} KANAL / ${fixture.name}`;
+    if (el.outChSum) el.outChSum.textContent = `${fixture.channels.length} CHANNELS / ${fixture.name}`;
 
     if (el.cursor) {
       el.cursor.style.left = `${50 + state.valence * 44}%`;
@@ -197,13 +197,13 @@
     if (el.artnetBadge) {
       el.artnetBadge.classList.remove('is-gated', 'is-blackout');
       if (state.blackout) {
-        el.artnetBadge.textContent = 'BLACKOUT SIMULASI / TANPA UDP';
+        el.artnetBadge.textContent = 'SIMULATED BLACKOUT / NO UDP';
         el.artnetBadge.classList.add('is-blackout');
       } else if (!state.play) {
-        el.artnetBadge.textContent = 'SIMULASI DIJEDA / TANPA UDP';
+        el.artnetBadge.textContent = 'SIMULATION PAUSED / NO UDP';
         el.artnetBadge.classList.add('is-gated');
       } else {
-        el.artnetBadge.textContent = 'SIMULASI BROWSER / TANPA UDP';
+        el.artnetBadge.textContent = 'BROWSER SIMULATION / NO UDP';
       }
     }
 
@@ -293,7 +293,7 @@
     }
 
     if (!el.copyFallback || !clipboardFailed) {
-      showToast('Clipboard tidak tersedia. Pilih teks secara manual untuk disalin.');
+      showToast('Clipboard unavailable. Select the text manually to copy.');
       return false;
     }
 
@@ -301,7 +301,7 @@
     el.copyFallback.value = text;
     el.copyFallback.focus();
     el.copyFallback.select();
-    showToast('Clipboard tidak tersedia. Teks dipilih di kotak cadangan, salin manual dengan Ctrl+C.');
+    showToast('Clipboard unavailable. Text is selected in the fallback box; press Ctrl+C.');
     return false;
   }
 
@@ -327,7 +327,7 @@
         icon.textContent = isLight ? '☾' : '☀';
       }
       if (toggle) {
-        toggle.setAttribute('aria-label', isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang');
+        toggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
         toggle.setAttribute('aria-pressed', String(isLight));
       }
     };
@@ -350,7 +350,7 @@
 
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
       toggle.classList.toggle('is-open', open);
       nav.classList.toggle('is-open', open);
     };
@@ -431,7 +431,7 @@
         const text = button.dataset.copy;
         if (!text) return;
         const copied = await copyWithFallback(text);
-        if (copied) showToast(`Disalin: ${text}`);
+        if (copied) showToast(`Copied: ${text}`);
       });
     });
 
@@ -451,18 +451,18 @@
 
     if (status) status.textContent = result.message;
     if (source && !release) {
-      source.textContent = 'Sumber: menunggu metadata';
+      source.textContent = 'Source: waiting for metadata';
       return;
     }
     if (!release) return;
 
     const sourceLabel = result.status === 'loading'
-      ? 'Sumber: menunggu metadata'
+      ? 'Source: waiting for metadata'
       : result.source === 'fallback'
-        ? 'Sumber: snapshot rilis publik terverifikasi'
+        ? 'Source: verified public release snapshot'
         : result.verified
-          ? 'Sumber: GitHub API dan portal, checksum cocok'
-          : 'Sumber: GitHub API, checksum belum cocok dengan snapshot';
+          ? 'Source: GitHub API and portal, checksums match'
+          : 'Source: GitHub API, checksum does not match snapshot';
 
     if (source) source.textContent = sourceLabel;
 
@@ -478,7 +478,7 @@
     const githubAssetLink = document.getElementById('dl-installer-github');
     const guide = document.getElementById('guide-exe-name');
 
-    if (badge) badge.textContent = `Rilis publik: ${release.tag} | Art-Net 4 DMX512`;
+    if (badge) badge.textContent = `Public release: ${release.tag} | Art-Net 4 DMX512`;
     if (telemetry) telemetry.textContent = `v${release.version}`;
     if (tag) tag.textContent = release.tag;
     if (asset) asset.textContent = release.asset;
@@ -513,7 +513,7 @@
         status: 'fallback',
         source: 'fallback',
         verified: false,
-        message: 'Kontrak metadata tidak dimuat. Nilai statis pada halaman tetap ditampilkan.'
+        message: 'Metadata contract did not load. Static page release details remain available.'
       });
       return;
     }

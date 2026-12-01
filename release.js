@@ -29,7 +29,7 @@
 
   function buildUrls(projectKey, tag, asset) {
     const project = PROJECTS[projectKey];
-    if (!project) throw new Error(`Proyek tidak dikenal: ${projectKey}`);
+    if (!project) throw new Error(`Unknown project: ${projectKey}`);
     const safeTag = encodeURIComponent(String(tag));
     const safeAsset = encodeURIComponent(String(asset));
     return {
@@ -138,7 +138,7 @@
     const offline = settings.reason ? ` (${settings.reason})` : '';
 
     if (!apiRelease || typeof apiRelease.tag_name !== 'string' || !Array.isArray(apiRelease.assets)) {
-      return fallbackResult(projectKey, snapshot, `Metadata GitHub tidak tersedia${offline}. Snapshot publik terakhir disajikan.`);
+      return fallbackResult(projectKey, snapshot, `GitHub metadata is unavailable${offline}. The latest public snapshot is shown.`);
     }
 
     const tag = apiRelease.tag_name;
@@ -149,37 +149,37 @@
       (tag === snapshot.tag ? null : apiRelease.assets.find((item) => item && typeof item.name === 'string' && extensionPattern.test(item.name)));
 
     if (!asset || typeof asset.name !== 'string') {
-      return fallbackResult(projectKey, snapshot, 'Aset installer tidak ditemukan pada rilis GitHub. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The installer asset was not found in the GitHub release. The latest public snapshot is shown.');
     }
 
     const checksum = parseChecksum(checksumPayload, asset.name, project.slug);
     if (!checksum || !isSha256(checksum.sha256)) {
-      return fallbackResult(projectKey, snapshot, 'Checksum tidak tersedia atau tidak valid. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The checksum is unavailable or invalid. The latest public snapshot is shown.');
     }
 
     if (checksum.tag && checksum.tag !== tag) {
-      return fallbackResult(projectKey, snapshot, 'Tag respons checksum berbeda dengan tag rilis GitHub. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The checksum response tag does not match the GitHub release tag. The latest public snapshot is shown.');
     }
 
     if (checksum.name && checksum.name !== asset.name) {
-      return fallbackResult(projectKey, snapshot, 'Nama berkas pada checksum berbeda dengan aset GitHub. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The checksum filename does not match the GitHub asset. The latest public snapshot is shown.');
     }
 
     if (Number.isInteger(checksum.size) && checksum.size !== asset.size) {
-      return fallbackResult(projectKey, snapshot, 'Ukuran berkas pada checksum berbeda dengan aset GitHub. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The checksum size does not match the GitHub asset. The latest public snapshot is shown.');
     }
 
     const urls = buildUrls(projectKey, tag, asset.name);
     if (asset.browser_download_url !== urls.assetPage) {
-      return fallbackResult(projectKey, snapshot, 'URL aset GitHub di luar daftar izin. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The GitHub asset URL is outside the allowlist. The latest public snapshot is shown.');
     }
 
     if (!Number.isFinite(asset.size) || asset.size <= 0) {
-      return fallbackResult(projectKey, snapshot, 'Ukuran aset GitHub tidak valid. Snapshot publik terakhir disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The GitHub asset size is invalid. The latest public snapshot is shown.');
     }
 
     if (tag === snapshot.tag && checksum.sha256.toLowerCase() !== snapshot.sha256.toLowerCase()) {
-      return fallbackResult(projectKey, snapshot, 'Checksum rilis berbeda dengan checksum snapshot publik. Snapshot terverifikasi disajikan.');
+      return fallbackResult(projectKey, snapshot, 'The release checksum differs from the public snapshot checksum. The verified snapshot is shown.');
     }
 
     const exactMatch = tag === snapshot.tag &&
@@ -201,8 +201,8 @@
       verified: exactMatch,
       release,
       message: exactMatch
-        ? 'Versi, ukuran, dan checksum cocok dengan snapshot rilis publik.'
-        : 'Rilis GitHub terbaca. Checksum dari portal diterima, tetapi belum cocok dengan snapshot lokal.'
+        ? 'Version, size, and checksum match the public release snapshot.'
+        : 'GitHub release loaded. Checksum received from the portal, not yet matched with the local snapshot.'
     };
   }
 
@@ -216,14 +216,14 @@
     return {
       async load() {
         const requestId = ++generation;
-        apply({ status: 'loading', source: 'loading', message: 'Memuat metadata rilis dari GitHub dan portal...' });
+        apply({ status: 'loading', source: 'loading', message: 'Loading release metadata from GitHub and the portal...' });
 
         let apiRelease = null;
         let failure = null;
         try {
           apiRelease = await fetchJson(project.apiUrl);
         } catch (error) {
-          failure = error && error.message ? error.message : 'permintaan gagal';
+          failure = error && error.message ? error.message : 'request failed';
         }
         if (requestId !== generation) return { stale: true };
 
@@ -233,7 +233,7 @@
           try {
             checksumPayload = await fetchJson(urls.checksum);
           } catch (error) {
-            failure = failure || (error && error.message ? error.message : 'checksum gagal');
+            failure = failure || (error && error.message ? error.message : 'checksum failed');
           }
         }
         if (requestId !== generation) return { stale: true };

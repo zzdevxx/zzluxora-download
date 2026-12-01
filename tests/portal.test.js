@@ -53,7 +53,7 @@ test('release UI has explicit release page, direct download, and accessible stat
 });
 
 test('simulator copy states browser simulation and copy has a manual fallback', () => {
-  assert.ok(app.includes('SIMULASI BROWSER / TANPA UDP'));
+  assert.ok(app.includes('BROWSER SIMULATION / NO UDP'));
   assert.ok(html.includes('id="copy-fallback"'));
   assert.ok(app.includes('copyWithFallback'));
 });
@@ -123,11 +123,13 @@ test('action surfaces pass AA contrast and overflow is not globally hidden', () 
 });
 
 test('unified 3-zone header, dual theme system, and addon downloads are present and accessible', () => {
+  assert.match(html, /<html lang="en">/);
   assert.match(css, /\.header-inner\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)\s+auto\s+minmax\(0,\s*1fr\)/);
   assert.match(html, /class="header-right"/);
   assert.match(html, /class="header-controls"/);
   assert.match(html, /class="nav-drawer-actions"/);
   assert.match(html, /href="https:\/\/zzdree\.my\.id\/home"[^>]*>Home</);
+  assert.match(html, /<div class="header-actions">[\s\S]*?Home[\s\S]*?Download[\s\S]*?<\/div>/);
   assert.match(html, /id="theme-toggle"/);
   assert.match(html, /id="theme-icon"/);
   assert.ok(html.includes("localStorage.getItem('zzdree-theme')"));

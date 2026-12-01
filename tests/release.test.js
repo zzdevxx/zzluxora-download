@@ -78,7 +78,7 @@ test('a different tag with an old checksum does not claim verification', () => {
   };
   const result = contract.resolveRelease('zzluxora', newerRelease, { sha256: '0'.repeat(64) });
   assert.equal(result.verified, false);
-  assert.match(result.message, /belum cocok/i);
+  assert.match(result.message, /not yet matched/i);
 });
 
 test('invalid checksum syntax and foreign asset URLs fall back', () => {
@@ -94,7 +94,7 @@ test('invalid checksum syntax and foreign asset URLs fall back', () => {
     }]
   }, { sha256: fallback.sha256 });
   assert.equal(foreign.source, 'fallback');
-  assert.match(foreign.message, /daftar izin/i);
+  assert.match(foreign.message, /allowlist/i);
 });
 
 test('stale metadata response cannot overwrite a newer load', async () => {
@@ -139,7 +139,7 @@ test('NEW Worker asset envelope resolves as verified v10.1 API metadata', () => 
   assert.equal(result.release.source, 'api');
   assert.equal(result.release.sha256, fallback.sha256);
   assert.equal(result.release.size, fallback.size);
-  assert.match(result.message, /snapshot rilis publik/i);
+  assert.match(result.message, /public release snapshot/i);
 });
 
 test('legacy string and simple checksum payloads remain compatible', () => {
@@ -196,5 +196,5 @@ test('Worker envelope never trusts default when assets array is present', () => 
     default: workerAsset({ sha256: fallback.sha256 })
   });
   const result = expectFallback(payload, 'wrong asset digest with correct default');
-  assert.match(result.message, /checksum rilis berbeda/i);
+  assert.match(result.message, /release checksum differs/i);
 });
