@@ -1630,6 +1630,10 @@ html.light .par-rig .par-lens {
     display: inline-flex;
   }
 
+  .header-actions {
+    display: none;
+  }
+
   .site-nav {
     flex: 1 1 100%;
     order: 4;
@@ -1688,10 +1692,6 @@ html.light .par-rig .par-lens {
 }
 
 @media (max-width: 900px) {
-  .header-actions .btn-ghost {
-    display: none;
-  }
-
   .hero-grid,
   .console-body {
     grid-template-columns: minmax(0, 1fr);
